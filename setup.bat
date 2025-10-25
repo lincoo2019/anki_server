@@ -1,22 +1,22 @@
 @echo off
-chcp 65001 >nul
+chcp 65001 >nul 2>&1
 cls
-echo ════════════════════════════════════════════════════════════════
-echo   Anki WebDAV 同步服务器 - 快速设置
-echo ════════════════════════════════════════════════════════════════
+echo ================================================================
+echo   Anki WebDAV Sync Server - Quick Setup
+echo ================================================================
 echo.
 
 :menu
-echo 请选择操作:
+echo Please select an option:
 echo.
-echo   1. 创建配置文件
-echo   2. 验证配置
-echo   3. 运行服务器
-echo   4. 测试服务器
-echo   5. 查看帮助
-echo   6. 退出
+echo   1. Create configuration file
+echo   2. Validate configuration
+echo   3. Run server
+echo   4. Test server
+echo   5. Show help
+echo   6. Exit
 echo.
-set /p choice="请输入选项 (1-6): "
+set /p choice="Enter option (1-6): "
 
 if "%choice%"=="1" goto create_config
 if "%choice%"=="2" goto validate_config
@@ -25,51 +25,51 @@ if "%choice%"=="4" goto test_server
 if "%choice%"=="5" goto show_help
 if "%choice%"=="6" goto end
 
-echo 无效的选项！
+echo Invalid option!
 pause
 goto menu
 
 :create_config
 echo.
-echo ════════════════════════════════════════════════════════════════
-echo   创建配置文件
-echo ════════════════════════════════════════════════════════════════
+echo ================================================================
+echo   Create Configuration File
+echo ================================================================
 if exist config.toml (
     echo.
-    echo ⚠️  警告: config.toml 已存在！
-    set /p overwrite="是否覆盖? (y/n): "
+    echo WARNING: config.toml already exists!
+    set /p overwrite="Overwrite? (y/n): "
     if /i not "%overwrite%"=="y" goto menu
 )
 
 copy config.example.toml config.toml >nul
 if %errorlevel% equ 0 (
     echo.
-    echo ✅ 配置文件已创建: config.toml
+    echo SUCCESS: config.toml created
     echo.
-    echo 📝 下一步:
-    echo    1. 编辑 config.toml
-    echo    2. 填入你的 WebDAV 服务器信息
-    echo    3. 设置 Anki 同步用户名和密码
+    echo Next steps:
+    echo    1. Edit config.toml
+    echo    2. Fill in your WebDAV server information
+    echo    3. Set Anki sync username and password
     echo.
-    set /p edit="是否现在编辑? (y/n): "
+    set /p edit="Edit now? (y/n): "
     if /i "%edit%"=="y" (
         notepad config.toml
     )
 ) else (
-    echo ❌ 创建配置文件失败！
+    echo ERROR: Failed to create configuration file!
 )
 pause
 goto menu
 
 :validate_config
 echo.
-echo ════════════════════════════════════════════════════════════════
-echo   验证配置
-echo ════════════════════════════════════════════════════════════════
+echo ================================================================
+echo   Validate Configuration
+echo ================================================================
 if not exist config.toml (
     echo.
-    echo ❌ 配置文件不存在！
-    echo    请先创建配置文件 (选项 1)
+    echo ERROR: Configuration file does not exist!
+    echo    Please create config file first (option 1)
     pause
     goto menu
 )
@@ -77,8 +77,8 @@ if not exist config.toml (
 echo.
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo ⚠️  未检测到 Python
-    echo    配置验证需要 Python，但你可以跳过这一步
+    echo WARNING: Python not detected
+    echo    Config validation requires Python, but you can skip this step
     pause
     goto menu
 )
@@ -90,24 +90,24 @@ goto menu
 
 :run_server
 echo.
-echo ════════════════════════════════════════════════════════════════
-echo   运行服务器
-echo ════════════════════════════════════════════════════════════════
+echo ================================================================
+echo   Run Server
+echo ================================================================
 
 if not exist config.toml (
     echo.
-    echo ❌ 配置文件不存在！
-    echo    请先创建配置文件 (选项 1)
+    echo ERROR: Configuration file does not exist!
+    echo    Please create config file first (option 1)
     pause
     goto menu
 )
 
 echo.
-echo 正在启动服务器...
-echo 服务器地址: http://localhost:27701
-echo 按 Ctrl+C 停止服务器
+echo Starting server...
+echo Server address: http://localhost:27701
+echo Press Ctrl+C to stop
 echo.
-echo ════════════════════════════════════════════════════════════════
+echo ================================================================
 echo.
 
 set CONFIG_PATH=config.toml
@@ -120,22 +120,22 @@ goto menu
 
 :test_server
 echo.
-echo ════════════════════════════════════════════════════════════════
-echo   测试服务器
-echo ════════════════════════════════════════════════════════════════
+echo ================================================================
+echo   Test Server
+echo ================================================================
 echo.
 python --version >nul 2>&1
 if %errorlevel% neq 0 (
-    echo ❌ 未检测到 Python
-    echo    测试脚本需要 Python
+    echo ERROR: Python not detected
+    echo    Test script requires Python
     echo.
-    echo 你可以手动测试:
+    echo You can test manually:
     echo    curl http://localhost:27701/health
     pause
     goto menu
 )
 
-echo 正在测试服务器...
+echo Testing server...
 echo.
 python test_server.py
 echo.
@@ -144,46 +144,45 @@ goto menu
 
 :show_help
 echo.
-echo ════════════════════════════════════════════════════════════════
-echo   帮助信息
-echo ════════════════════════════════════════════════════════════════
+echo ================================================================
+echo   Help Information
+echo ================================================================
 echo.
-echo 📚 文档文件:
-echo    README.md          - 项目说明
-echo    QUICKSTART.md      - 快速入门
-echo    SETUP.md           - 详细配置指南
-echo    ARCHITECTURE.md    - 架构文档
-echo    开始使用.txt       - 使用说明
+echo Documentation:
+echo    README.md          - Project overview
+echo    QUICKSTART.md      - Quick start guide
+echo    SETUP.md           - Detailed setup guide
+echo    ARCHITECTURE.md    - Architecture docs
 echo.
-echo 🔧 配置文件:
-echo    config.example.toml - 配置模板
-echo    config.toml         - 实际配置 (需要创建)
+echo Configuration Files:
+echo    config.example.toml - Configuration template
+echo    config.toml         - Actual config (need to create)
 echo.
-echo 🚀 快速步骤:
-echo    1. 创建配置文件 (选项 1)
-echo    2. 编辑 config.toml，填入 WebDAV 信息
-echo    3. 验证配置 (选项 2, 可选)
-echo    4. 运行服务器 (选项 3)
-echo    5. 配置 Anki 客户端使用 http://localhost:27701/
+echo Quick Steps:
+echo    1. Create config file (option 1)
+echo    2. Edit config.toml, fill in WebDAV info
+echo    3. Validate config (option 2, optional)
+echo    4. Run server (option 3)
+echo    5. Configure Anki client to use http://localhost:27701/
 echo.
-echo ⚙️  常见 WebDAV 配置:
+echo Common WebDAV Configurations:
 echo.
 echo    Nextcloud:
 echo      url = "https://cloud.example.com/remote.php/dav/files/username"
 echo.
-echo    坚果云:
+echo    Jianguoyun:
 echo      url = "https://dav.jianguoyun.com/dav"
 echo.
-echo 💡 提示:
-echo    - 首次运行会自动下载依赖和编译，需要一些时间
-echo    - 编译完成后，再次运行会很快
-echo    - 建议在生产环境使用 HTTPS
+echo Tips:
+echo    - First run will download dependencies and compile (takes time)
+echo    - Subsequent runs will be faster
+echo    - Use HTTPS in production environment
 echo.
 pause
 goto menu
 
 :end
 echo.
-echo 感谢使用！
+echo Thank you for using!
 echo.
 exit /b 0
