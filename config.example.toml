@@ -1,0 +1,25 @@
+# Anki WebDAV Sync Server Configuration Example
+
+# Server settings
+host = "0.0.0.0"
+port = 27701
+
+# Local storage path for temporary files
+storage_path = "./data"
+
+# WebDAV configuration
+[webdav]
+url = "http://localhost:8080/webdav"
+username = "admin"
+password = "password"
+base_path = "/anki"
+
+# User authentication
+[[users]]
+username = "ankiuser"
+password = "ankipass"
+
+# You can add more users
+# [[users]]
+# username = "user2"
+# password = "pass2"

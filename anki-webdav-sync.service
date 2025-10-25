@@ -1,0 +1,24 @@
+[Unit]
+Description=Anki WebDAV Sync Server
+After=network.target
+
+[Service]
+Type=simple
+User=anki
+Group=anki
+WorkingDirectory=/opt/anki-webdav-sync
+Environment="CONFIG_PATH=/etc/anki-webdav-sync/config.toml"
+Environment="RUST_LOG=anki_webdav_sync=info"
+ExecStart=/opt/anki-webdav-sync/anki_webdav_sync
+Restart=on-failure
+RestartSec=10
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/anki-webdav-sync/data
+
+[Install]
+WantedBy=multi-user.target

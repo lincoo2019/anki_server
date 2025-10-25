@@ -1,0 +1,6 @@
+/target
+/data
+*.db
+*.anki2
+.env
+config.toml
