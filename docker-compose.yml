@@ -6,31 +6,9 @@ services:
     ports:
       - "27701:27701"
     environment:
-      - WEBDAV_URL=http://webdav:80/webdav
-      - WEBDAV_USER=admin
-      - WEBDAV_PASS=password
-      - SYNC_USER=ankiuser
-      - SYNC_PASS=ankipass
+      - CONFIG_PATH=/app/config.toml
       - RUST_LOG=anki_webdav_sync=info
     volumes:
       - ./data:/app/data
-    depends_on:
-      - webdav
+      - ./config.toml:/app/config.toml:ro
     restart: unless-stopped
-
-  # Example WebDAV server (optional)
-  webdav:
-    image: bytemark/webdav
-    ports:
-      - "8080:80"
-    environment:
-      - AUTH_TYPE=Basic
-      - USERNAME=admin
-      - PASSWORD=password
-    volumes:
-      - ./webdav-data:/var/lib/dav
-    restart: unless-stopped
-
-volumes:
-  data:
-  webdav-data:
